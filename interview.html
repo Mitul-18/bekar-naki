@@ -61,6 +61,79 @@
       transform: translateY(-5px);
       border-color: #c084fc;
     }
+    .price-tag {
+      display: inline-block;
+      margin-bottom: 0.7rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+    }
+    .price-tag.unlocked {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+
+    /* SSLCommerz Payment Modal */
+    .pay-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 14, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .pay-backdrop.open {
+      display: flex;
+    }
+    .pay-modal {
+      width: 100%;
+      max-width: 470px;
+      background: #120b29;
+      border: 1.5px solid rgba(192, 132, 252, 0.45);
+      border-radius: 18px;
+      padding: 1.6rem;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75);
+    }
+    .pay-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin: 0.9rem 0 1rem;
+    }
+    .pay-method-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid var(--border);
+      color: #e2e8f0;
+      padding: 0.7rem 0.5rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .pay-method-btn.active {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.16);
+      color: #ffffff;
+    }
+    .pay-input {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(9, 5, 20, 0.9);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      margin-bottom: 0.85rem;
+      font-size: 0.92rem;
+    }
 
     /* Active 25-MCQ Exam Stage */
     #exam-stage {
@@ -175,10 +248,10 @@
 
     <!-- 1. HERO BANNER -->
     <div class="int-hero">
-      <div style="font-size:0.82rem; color:#f9a8d4; font-weight:800; letter-spacing:0.5px;">INTERVIEW CRACK SIMULATOR</div>
+      <div style="font-size:0.82rem; color:#f9a8d4; font-weight:800; letter-spacing:0.5px;">PAID INTERVIEW CRACK SIMULATOR</div>
       <h1 style="margin:0.3rem 0 0.5rem; font-size:2.1rem;">Crack Any Job Interview with Confidence 🎯</h1>
-      <p style="margin:0; color:#e2e8f0; max-width:720px; font-size:0.96rem;">
-        Master proven interview strategies and test yourself with a <strong>25-Question Sector MCQ Exam</strong>. Stuck on any question? Click <strong>Take Help</strong> to get an instant step-by-step explanation!
+      <p style="margin:0; color:#e2e8f0; max-width:740px; font-size:0.96rem;">
+        CV, Skill Arena, and Job Match remain free. Unlock a sector's <strong>25-Question Mock Exam</strong> via <strong>SSLCommerz Checkout</strong> to practice with instant <strong>Take Help</strong> explanations.
       </p>
     </div>
 
@@ -217,15 +290,12 @@
         </div>
       </div>
 
-      <!-- Progress Bar -->
       <div class="progress-bar" style="height:8px; margin-bottom:1.5rem;">
         <div class="progress-fill" id="exam-progress-bar" style="width:4%;"></div>
       </div>
 
-      <!-- Question Body -->
       <div id="mcq-question-area"></div>
 
-      <!-- Action & Take Help Controls -->
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-top:1.2rem;">
         <button class="btn-take-help" id="take-help-btn" onclick="showQuestionHelp()">
           💡 Take Help (Explain Answer)
@@ -235,57 +305,93 @@
         </button>
       </div>
 
-      <!-- Guided Explanation Box -->
       <div class="help-explain-box" id="help-explain-box"></div>
     </div>
 
     <!-- 4. SELECT INTERVIEW SECTOR (25 MCQs EACH) -->
     <div id="sector-selection-area">
-      <h2 style="margin-bottom:1rem;">📝 Choose Your Interview Sector (25 MCQs Each)</h2>
+      <h2 style="margin-bottom:1rem;">📝 Choose Your Interview Sector (Paid Pass • 25 MCQs Each)</h2>
       <div class="sector-grid">
-        
+
         <div class="sector-card">
           <div>
+            <span class="price-tag" id="badge-bba">৳99 • SSLCommerz Pass</span>
             <div style="font-size:2.2rem; margin-bottom:0.6rem;">📊💼</div>
             <h3 style="margin:0 0 0.4rem;">BBA, Corporate & Banking</h3>
             <p style="color:#cbd5e1; font-size:0.9rem;">
               25 real MTO, Banking, Marketing, Finance, Accounting, and Supply Chain interview MCQs with full explanations.
             </p>
           </div>
-          <button class="btn" style="width:100%; margin-top:1rem;" onclick="startMockExam('bba')">
-            Start 25-MCQ Exam →
+          <button class="btn" id="btn-bba" style="width:100%; margin-top:1rem;" onclick="requestExamAccess('bba')">
+            Pay ৳99 & Start Exam →
           </button>
         </div>
 
         <div class="sector-card">
           <div>
+            <span class="price-tag" id="badge-it">৳99 • SSLCommerz Pass</span>
             <div style="font-size:2.2rem; margin-bottom:0.6rem;">💻⚡</div>
             <h3 style="margin:0 0 0.4rem;">IT & Software Engineering</h3>
             <p style="color:#cbd5e1; font-size:0.9rem;">
               25 technical interview MCQs covering HTML, CSS, JavaScript, C Pointers, Java OOP, SQL, and Git.
             </p>
           </div>
-          <button class="btn" style="width:100%; margin-top:1rem;" onclick="startMockExam('it')">
-            Start 25-MCQ Exam →
+          <button class="btn" id="btn-it" style="width:100%; margin-top:1rem;" onclick="requestExamAccess('it')">
+            Pay ৳99 & Start Exam →
           </button>
         </div>
 
         <div class="sector-card">
           <div>
+            <span class="price-tag" id="badge-general">৳99 • SSLCommerz Pass</span>
             <div style="font-size:2.2rem; margin-bottom:0.6rem;">🧠🤝</div>
             <h3 style="margin:0 0 0.4rem;">General Aptitude, IQ & HR</h3>
             <p style="color:#cbd5e1; font-size:0.9rem;">
               25 universal screening MCQs on Logical Reasoning, Percentage Math, Workplace Ethics, and HR Psychology.
             </p>
           </div>
-          <button class="btn" style="width:100%; margin-top:1rem;" onclick="startMockExam('general')">
-            Start 25-MCQ Exam →
+          <button class="btn" id="btn-general" style="width:100%; margin-top:1rem;" onclick="requestExamAccess('general')">
+            Pay ৳99 & Start Exam →
           </button>
         </div>
 
       </div>
     </div>
 
+  </div>
+
+  <!-- SSLCommerz Checkout Modal (Sandbox / Demo Unlock) -->
+  <div class="pay-backdrop" id="ssl-modal">
+    <div class="pay-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:0.75rem;">
+        <div>
+          <div style="font-size:0.76rem; color:#38bdf8; font-weight:800;">SSLCOMMERZ SECURE CHECKOUT (SANDBOX)</div>
+          <h3 id="ssl-sector-name" style="margin:0.15rem 0 0;">Interview Mock Pass</h3>
+        </div>
+        <button class="btn btn-outline" style="padding:0.3rem 0.7rem;" onclick="closePaymentModal()">✕</button>
+      </div>
+
+      <div style="margin-top:0.9rem; font-size:0.9rem; color:#cbd5e1;">
+        Amount Payable: <strong style="color:#34d399; font-size:1.1rem;">৳99 BDT</strong> (25 MCQs + Guided Solutions)
+      </div>
+
+      <div class="pay-methods">
+        <button type="button" class="pay-method-btn active" onclick="selectPayMethod('bKash', this)">bKash</button>
+        <button type="button" class="pay-method-btn" onclick="selectPayMethod('Nagad', this)">Nagad</button>
+        <button type="button" class="pay-method-btn" onclick="selectPayMethod('Card/Bank', this)">Card / Bank</button>
+      </div>
+
+      <input type="text" class="pay-input" id="ssl-phone" placeholder="Mobile / Card Reference (e.g. 017XXXXXXXX)" />
+      <input type="text" class="pay-input" id="ssl-trx" placeholder="Sandbox Transaction ID (e.g. SSL984512)" />
+
+      <div style="font-size:0.78rem; color:#94a3b8; margin-bottom:0.9rem; line-height:1.45;">
+        Demo mode unlocks access in Firestore for presentation. Production SSLCommerz requires server-side Store credentials & IPN verification.
+      </div>
+
+      <button class="btn btn-green" style="width:100%;" id="ssl-confirm-btn" onclick="confirmSslPayment()">
+        Pay ৳99 & Unlock Exam
+      </button>
+    </div>
   </div>
 
   <!-- Firebase & 75-Question Interview Bank (25 per Sector) -->
@@ -310,6 +416,14 @@
 
     let currentUid = null;
     let userData = {};
+    let pendingSector = null;
+    let selectedMethod = "bKash";
+
+    const sectorNames = {
+      bba: "BBA, Corporate & Banking",
+      it: "IT & Software Engineering",
+      general: "General Aptitude, IQ & HR"
+    };
 
     // 25 Questions per Sector = 75 Total Curated Interview MCQs
     const questionBank = {
@@ -372,4 +486,280 @@
       general: [
         { q: "1. If a shirt costs ৳1,200 after a 20% discount, what was its original price?", opts: ["৳1,440", "৳1,500", "৳1,400", "৳1,600"], ans: 1, exp: "80% of Original Price = 1,200 → Original Price = 1,200 ÷ 0.80 = ৳1,500." },
         { q: "2. Find the next number in the series: 2, 6, 12, 20, 30, ?", opts: ["36", "40", "42", "44"], ans: 2, exp: "Differences increase by 2 each time: +4, +6, +8, +10, so next is 30 + 12 = 42." },
-        { q: "3. If 5 machines take 5 minutes to make 5 widgets, how long do 100 machines take to make 100 widgets?", opts: ["100 minutes", "5 minutes", "20 minutes", "
+        { q: "3. If 5 machines take 5 minutes to make 5 widgets, how long do 100 machines take to make 100 widgets?", opts: ["100 minutes", "5 minutes", "20 minutes", "1 minute"], ans: 1, exp: "Each machine makes 1 widget in 5 minutes—so 100 machines working simultaneously also take 5 minutes." },
+        { q: "4. What is your biggest weakness? — Which answer works best in an HR interview?", opts: ["'I have no weaknesses at all'", "'I sometimes over-polish details, so I now use time-boxed checklists to stay fast'", "'I always wake up late'", "'I hate working in teams'"], ans: 1, exp: "Mention a real, non-fatal habit and immediately show the concrete system you use to improve it." },
+        { q: "5. A train 150m long passes a pole in 15 seconds. What is its speed in km/h?", opts: ["36 km/h", "45 km/h", "54 km/h", "30 km/h"], ans: 0, exp: "Speed = 150m / 15s = 10 m/s. Multiply by 18/5 → 10 × 3.6 = 36 km/h." },
+        { q: "6. Which trait is most critical for workplace emotional intelligence (EQ)?", opts: ["Winning every argument", "Active listening and empathy under pressure", "Working alone always", "Avoiding feedback"], ans: 1, exp: "High EQ relies on self-regulation, empathy, and constructive listening during conflicts." },
+        { q: "7. If 'CODE' is written as 'DPEF', how is 'TEAM' written?", opts: ["UFBN", "SFBL", "UFBK", "TFBN"], ans: 0, exp: "Each letter shifts +1 forward in the alphabet: T→U, E→F, A→B, M→N (UFBN)." },
+        { q: "8. A project is 60% complete after 12 days. At the same pace, how many TOTAL days will it take?", opts: ["18 days", "20 days", "24 days", "16 days"], ans: 1, exp: "12 days = 60% → 100% = (12 ÷ 0.60) = 20 total days." },
+        { q: "9. When a teammate takes credit for your idea in a meeting, the most professional reaction is:", opts: ["Yell at them in front of the boss", "Calmly clarify your contribution with facts and focus on next steps", "Quit the job immediately", "Sabotage their next task"], ans: 1, exp: "Calm, fact-based clarification protects your credit while demonstrating executive maturity." },
+        { q: "10. What is 15% of 240?", opts: ["30", "36", "42", "24"], ans: 1, exp: "10% of 240 is 24, plus 5% (12) = 36." },
+        { q: "11. Pointing to a photo, Rahim says, 'He is the only son of my grandfather's only son.' Who is in the photo?", opts: ["Rahim's uncle", "Rahim himself", "Rahim's cousin", "Rahim's father"], ans: 1, exp: "Grandfather's only son = Rahim's father; his only son = Rahim himself." },
+        { q: "12. Which email subject line is most professional when sending a CV?", opts: ["cv", "Application for Junior Executive – Moshiur Rahman", "pls give job", "resume_final_final2"], ans: 1, exp: "Clear role title + full name helps recruiters filter and locate your application immediately." },
+        { q: "13. If 3 workers finish a task in 8 days, how many days will 6 workers take?", opts: ["16 days", "4 days", "6 days", "2 days"], ans: 1, exp: "Total work = 3 × 8 = 24 worker-days. With 6 workers: 24 ÷ 6 = 4 days." },
+        { q: "14. What should you do 10 minutes before an online Zoom/Meet interview?", opts: ["Test mic, camera, lighting, and close noisy tabs", "Start eating lunch", "Lie down on bed", "Install random updates"], ans: 0, exp: "Technical readiness and clean framing create an immediate trustworthy first impression." },
+        { q: "15. Odd one out: Dhaka, Tokyo, London, Paris, California", opts: ["Dhaka", "California", "Tokyo", "Paris"], ans: 1, exp: "California is a state, whereas Dhaka, Tokyo, London, and Paris are national capital cities." },
+        { q: "16. What does 'Deadline Prioritization' (Eisenhower Matrix) focus on?", opts: ["Doing easiest tasks first", "Separating Urgent vs. Important tasks", "Ignoring emails", "Working 20 hours straight"], ans: 1, exp: "The Eisenhower Matrix prioritizes tasks by Urgency and Importance." },
+        { q: "17. A shop buys an item for ৳800 and sells it for ৳1,000. What is the profit percentage?", opts: ["20%", "25%", "15%", "30%"], ans: 1, exp: "Profit = 200. Profit % = (200 ÷ Cost Price 800) × 100 = 25%." },
+        { q: "18. If asked 'Where do you see yourself in 5 years?', recruiters want to see:", opts: ["That you plan to leave in 3 months", "Realistic skill growth and leadership ambition aligned with the industry", "That you want the CEO's chair tomorrow", "No plans at all"], ans: 1, exp: "Showing steady mastery, reliability, and growing responsibility reassures employers." },
+        { q: "19. Complete the analogy: Book : Author :: Software : ?", opts: ["Computer", "Developer", "Keyboard", "Screen"], ans: 1, exp: "An Author creates a Book; a Developer creates Software." },
+        { q: "20. If all Bloops are Razzies and all Razzies are Lazzies, then all Bloops are definitely:", opts: ["Lazzies", "Snazzies", "Not Lazzies", "Unknown"], ans: 0, exp: "By transitive logic (A → B and B → C), all Bloops are Lazzies." },
+        { q: "21. How long should an ideal fresher CV be?", opts: ["1 to 2 clean pages", "5 to 6 pages", "Half a page", "10 pages"], ans: 0, exp: "1 page (or max 2 pages) keeps recruiter attention focused on your strongest qualifications." },
+        { q: "22. Average of 5 numbers is 20. If one number (10) is removed, what is the new average?", opts: ["22.5", "20", "25", "18"], ans: 0, exp: "Total sum = 5 × 20 = 100. Removing 10 leaves 90 ÷ 4 = 22.5." },
+        { q: "23. During a group discussion round, the best way to stand out is:", opts: ["Interrupting everyone loudly", "Contributing structured points and inviting quiet members to speak", "Staying silent the whole time", "Arguing aggressively"], ans: 1, exp: "Facilitating inclusive, structured discussion demonstrates natural leadership." },
+        { q: "24. What is the angle between the hour and minute hands of a clock at 3:00?", opts: ["45°", "60°", "90°", "120°"], ans: 2, exp: "At 3:00, the hands form an exact quarter-circle right angle (90°)." },
+        { q: "25. After completing an interview, sending a brief polite thank-you note within 24 hours:", opts: ["Looks desperate", "Reinforces professionalism and keeps you top-of-mind", "Is strictly forbidden", "Guarantees automatic hiring"], ans: 1, exp: "A concise thank-you message reiterating enthusiasm leaves a polished final impression." }
+      ]
+    };
+
+    let activeSector = null;
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCurrent = false;
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      currentUid = user.uid;
+      const docSnap = await getDoc(doc(db, "users", currentUid));
+      if (docSnap.exists()) {
+        userData = docSnap.data();
+        renderSectorAccessUI();
+      }
+    });
+
+    function isSectorUnlocked(sectorKey) {
+      return Boolean(userData.paidInterviewSectors && userData.paidInterviewSectors[sectorKey]);
+    }
+
+    function renderSectorAccessUI() {
+      ["bba", "it", "general"].forEach((key) => {
+        const badge = document.getElementById(`badge-${key}`);
+        const btn = document.getElementById(`btn-${key}`);
+        if (!badge || !btn) return;
+        if (isSectorUnlocked(key)) {
+          badge.className = "price-tag unlocked";
+          badge.innerText = "✓ Unlocked Pass";
+          btn.innerText = "Start 25-MCQ Exam →";
+        } else {
+          badge.className = "price-tag";
+          badge.innerText = "৳99 • SSLCommerz Pass";
+          btn.innerText = "Pay ৳99 & Start Exam →";
+        }
+      });
+    }
+
+    window.requestExamAccess = function(sectorKey) {
+      if (isSectorUnlocked(sectorKey)) {
+        startMockExam(sectorKey);
+        return;
+      }
+      pendingSector = sectorKey;
+      document.getElementById("ssl-sector-name").innerText = `${sectorNames[sectorKey]} Pass`;
+      document.getElementById("ssl-trx").value = `SSL${Math.floor(100000 + Math.random() * 900000)}`;
+      document.getElementById("ssl-modal").classList.add("open");
+    };
+
+    window.closePaymentModal = function() {
+      pendingSector = null;
+      document.getElementById("ssl-modal").classList.remove("open");
+    };
+
+    window.selectPayMethod = function(method, btnEl) {
+      selectedMethod = method;
+      document.querySelectorAll(".pay-method-btn").forEach((b) => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    };
+
+    window.confirmSslPayment = async function() {
+      if (!pendingSector || !currentUid) return;
+      const phone = document.getElementById("ssl-phone").value.trim() || "01700000000";
+      const trxId = document.getElementById("ssl-trx").value.trim() || "SSL-DEMO";
+      const sectorToOpen = pendingSector;
+
+      const updatedSectors = {
+        ...(userData.paidInterviewSectors || {}),
+        [sectorToOpen]: true
+      };
+
+      const paymentRecord = {
+        gateway: "SSLCommerz (Sandbox)",
+        method: selectedMethod,
+        sector: sectorToOpen,
+        amountBDT: 99,
+        phone,
+        trxId,
+        paidAt: new Date().toISOString()
+      };
+
+      const confirmBtn = document.getElementById("ssl-confirm-btn");
+      confirmBtn.disabled = true;
+      confirmBtn.innerText = "Verifying Payment...";
+
+      try {
+        await updateDoc(doc(db, "users", currentUid), {
+          paidInterviewSectors: updatedSectors,
+          lastInterviewPayment: paymentRecord
+        });
+        userData.paidInterviewSectors = updatedSectors;
+        renderSectorAccessUI();
+        closePaymentModal();
+        startMockExam(sectorToOpen);
+      } catch (err) {
+        console.error("Payment unlock error:", err);
+        alert("Could not save unlock status. Please try again.");
+      } finally {
+        confirmBtn.disabled = false;
+        confirmBtn.innerText = "Pay ৳99 & Unlock Exam";
+      }
+    };
+
+    window.startMockExam = function(sectorKey) {
+      activeSector = sectorKey;
+      activeQuestions = questionBank[sectorKey];
+      currentIndex = 0;
+      score = 0;
+
+      document.getElementById("exam-sector-badge").innerText = `${sectorNames[sectorKey]} • 25-MCQ EXAM`;
+      document.getElementById("sector-selection-area").style.display = "none";
+      document.getElementById("exam-stage").style.display = "block";
+      document.getElementById("take-help-btn").style.display = "inline-block";
+      document.getElementById("exam-stage").scrollIntoView({ behavior: "smooth" });
+
+      renderCurrentMcq();
+    };
+
+    function renderCurrentMcq() {
+      answeredCurrent = false;
+      const qObj = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+
+      document.getElementById("exam-q-title").innerText = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById("q-progress-pill").innerText = `${currentIndex + 1} / ${total}`;
+      document.getElementById("live-score").innerText = score;
+      document.getElementById("exam-progress-bar").style.width = `${((currentIndex + 1) / total) * 100}%`;
+
+      document.getElementById("help-explain-box").style.display = "none";
+      document.getElementById("next-q-btn").style.display = "none";
+
+      const area = document.getElementById("mcq-question-area");
+      area.innerHTML = `
+        <h3 style="font-size:1.18rem; color:#ffffff; margin:0 0 1.2rem; line-height:1.5;">${qObj.q}</h3>
+        <div id="mcq-options-list">
+          ${qObj.opts.map((opt, idx) => `
+            <button class="mcq-opt" id="opt-btn-${idx}" onclick="selectMcqOption(${idx})">
+              <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    window.selectMcqOption = function(chosenIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const qObj = activeQuestions[currentIndex];
+      const correctIdx = qObj.ans;
+
+      qObj.opts.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        btn.disabled = true;
+        if (idx === correctIdx) btn.classList.add("correct-opt");
+        if (idx === chosenIdx && chosenIdx !== correctIdx) btn.classList.add("wrong-opt");
+      });
+
+      if (chosenIdx === correctIdx) {
+        score++;
+        document.getElementById("live-score").innerText = score;
+      } else {
+        showQuestionHelp();
+      }
+
+      const nextBtn = document.getElementById("next-q-btn");
+      nextBtn.style.display = "inline-block";
+      nextBtn.innerText = (currentIndex + 1 < activeQuestions.length) ? "Next Question →" : "Finish & Save Score 🏆";
+    };
+
+    window.showQuestionHelp = function() {
+      const qObj = activeQuestions[currentIndex];
+      const box = document.getElementById("help-explain-box");
+      const correctLetter = String.fromCharCode(65 + qObj.ans);
+      const correctText = qObj.opts[qObj.ans].replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      box.innerHTML = `
+        <div style="font-weight:800; color:#fbbf24; margin-bottom:0.3rem;">
+          💡 Guided Solution — Correct Option: ${correctLetter}. ${correctText}
+        </div>
+        <div>${qObj.exp}</div>
+      `;
+      box.style.display = "block";
+    };
+
+    window.nextQuestion = async function() {
+      if (currentIndex + 1 < activeQuestions.length) {
+        currentIndex++;
+        renderCurrentMcq();
+      } else {
+        await finishExam();
+      }
+    };
+
+    async function finishExam() {
+      const total = activeQuestions.length;
+      const percent = Math.round((score / total) * 100);
+      const earnedXp = Math.max(5, Math.round(score * 0.8));
+
+      const newLevel = Math.min(100, (userData.level || 0) + earnedXp);
+      userData.level = newLevel;
+
+      if (currentUid) {
+        try {
+          await updateDoc(doc(db, "users", currentUid), {
+            level: newLevel
+          });
+        } catch (err) {
+          console.error("Failed to sync interview XP:", err);
+        }
+      }
+
+      const area = document.getElementById("mcq-question-area");
+      document.getElementById("help-explain-box").style.display = "none";
+      document.getElementById("take-help-btn").style.display = "none";
+      document.getElementById("next-q-btn").style.display = "none";
+
+      area.innerHTML = `
+        <div style="text-align:center; padding:1.5rem 0;">
+          <div style="font-size:3.5rem; margin-bottom:0.5rem;">🏆</div>
+          <h2 style="margin:0 0 0.5rem; font-size:1.9rem;">Interview Mock Exam Completed!</h2>
+          <p style="font-size:1.15rem; color:#e2e8f0;">
+            You scored <strong style="color:#34d399;">${score} / ${total} (${percent}%)</strong>
+          </p>
+          <p style="color:#c084fc; font-weight:700;">
+            +${earnedXp} XP added! Your Overall Arena Level is now ${newLevel}/100.
+          </p>
+          <div style="margin-top:1.5rem; display:flex; justify-content:center; gap:1rem; flex-wrap:wrap;">
+            <button class="btn" onclick="exitExam()">Try Another Sector</button>
+            <a href="dashboard.html" class="btn btn-outline">Back to Dashboard</a>
+          </div>
+        </div>
+      `;
+    }
+
+    window.exitExam = function() {
+      document.getElementById("exam-stage").style.display = "none";
+      document.getElementById("take-help-btn").style.display = "inline-block";
+      document.getElementById("sector-selection-area").style.display = "block";
+    };
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await signOut(auth);
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>
